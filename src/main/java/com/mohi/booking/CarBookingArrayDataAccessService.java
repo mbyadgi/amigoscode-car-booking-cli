@@ -33,4 +33,8 @@ public class CarBookingArrayDataAccessService implements CarBookingDao {
         carBooking.get().setBookingStatus(BookingStatus.CANCELLED);
         return carBooking.get();
     }
+
+    static void clearBookings(){
+        carBookings.clear();
+    }
 }

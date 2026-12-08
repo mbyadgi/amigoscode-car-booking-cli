@@ -1,17 +1,17 @@
 package com.mohi;
 
 import com.mohi.booking.CarBooking;
+import com.mohi.booking.CarBookingArrayDataAccessService;
 import com.mohi.booking.CarBookingDao;
-import com.mohi.booking.CarBookingFileDataAccessService;
 import com.mohi.booking.CarBookingService;
 import com.mohi.car.Car;
 import com.mohi.car.CarDao;
-import com.mohi.car.CarFileDataAccessService;
+import com.mohi.car.CarFakerDataAccessService;
 import com.mohi.car.CarService;
 import com.mohi.exception.CarBookingException;
 import com.mohi.user.User;
 import com.mohi.user.UserDao;
-import com.mohi.user.UserFileDataAccessService;
+import com.mohi.user.UserFakerDataAccessService;
 import com.mohi.user.UserService;
 
 import java.time.LocalDate;
@@ -29,13 +29,13 @@ public class Main {
     public static final String CAR_BOOKINGS_FILE_PATH = "src/main/resources/carBookings.dat";
 
     static void main() {
-        UserDao userDao = new UserFileDataAccessService(USERS_FILE_PATH);
+        UserDao userDao = new UserFakerDataAccessService();
         UserService userService = new UserService(userDao);
 
-        CarDao carDao = new CarFileDataAccessService(CARS_FILE_PATH);
+        CarDao carDao = new CarFakerDataAccessService();
         CarService carService = new CarService(carDao);
 
-        CarBookingDao carBookingDao = new CarBookingFileDataAccessService(CAR_BOOKINGS_FILE_PATH);
+        CarBookingDao carBookingDao = new CarBookingArrayDataAccessService();
         CarBookingService carBookingService = new CarBookingService(carBookingDao, userService, carService);
 
         Scanner scanner = new Scanner(System.in);

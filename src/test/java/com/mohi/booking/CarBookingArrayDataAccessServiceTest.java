@@ -3,8 +3,7 @@ package com.mohi.booking;
 import com.mohi.exception.CarBookingException;
 import com.mohi.util.TestDataFactory;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +16,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @DisplayName("Car Booking Array Data Access Service Tests")
 class CarBookingArrayDataAccessServiceTest {
-    private final CarBookingArrayDataAccessService underTest = new CarBookingArrayDataAccessService();
+    private CarBookingArrayDataAccessService underTest;
+
+    @BeforeEach
+    void setUp() {
+        CarBookingArrayDataAccessService.clearBookings();
+        underTest = new CarBookingArrayDataAccessService();
+    }
 
     @Test
     @DisplayName("should return empty list when no car bookings have been done")

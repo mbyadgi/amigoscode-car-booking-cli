@@ -223,16 +223,18 @@ class CarBookingServiceTest {
     @DisplayName("should cancel car booking when booking is cancelled")
     void shouldCancelCarBooking_whenBookingIsCancelled() {
         // given
-        given(carBookingDao.findCarBookingById(any())).willReturn(Optional.of(buildCarBooking()));
-        CarBooking carBooking = buildCarBooking();
-        carBooking.setBookingStatus(BookingStatus.CANCELLED);
-        UUID carBookingId = carBooking.getId();
-        given(carBookingDao.cancelCarBooking(carBookingId)).willReturn(carBooking);
+        CarBooking expected = buildCarBooking();
+        UUID carBookingId = expected.getId();
+        given(carBookingDao.findCarBookingById(carBookingId)).willReturn(Optional.of(expected));
+        given(carBookingDao.cancelCarBooking(carBookingId)).willAnswer(i -> {
+            expected.setBookingStatus(BookingStatus.CANCELLED);
+            return expected;
+        });
         // when
-        CarBooking result = underTest.cancelCarBooking(carBookingId);
+        CarBooking actual = underTest.cancelCarBooking(carBookingId);
         // then
-        assertThat(result).isNotNull();
-        assertThat(result.getBookingStatus()).isEqualTo(BookingStatus.CANCELLED);
+        assertThat(actual).isNotNull().isEqualTo(expected);
+        assertThat(actual.getBookingStatus()).isEqualTo(BookingStatus.CANCELLED);
         then(carBookingDao).should().findCarBookingById(any());
         then(carBookingDao).should().cancelCarBooking(carBookingId);
     }
