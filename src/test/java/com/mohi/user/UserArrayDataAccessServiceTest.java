@@ -1,0 +1,49 @@
+package com.mohi.user;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DisplayName("User Array Data Access Service Tests")
+class UserArrayDataAccessServiceTest {
+    private final UserArrayDataAccessService underTest = new UserArrayDataAccessService();
+
+    @Test
+    @DisplayName("Should return list of users when users exist")
+    void shouldReturnAllUsers_whenUsersExist() {
+        // when
+        List<User> result = underTest.getUsers();
+        // then
+        assertThat(result).isNotNull().isNotEmpty().hasSize(4);
+        assertThat(result).extracting(User::getName).contains("Tony Stark", "Peter Parker", "Steve Rogers", "Natasha Romanoff");
+    }
+
+    @Test
+    @DisplayName("should return user when a matching ID exists")
+    void shouldReturnUser_whenUserExists() {
+        // given
+        UUID userId = UUID.fromString("a1804d5e-0d36-4a5c-8f7d-9ea101bdd6ce");
+        User expected = new User(userId, "Peter Parker");
+        // when
+        Optional<User> actual = underTest.findUserById(userId);
+        // then
+        assertThat(actual).isNotEmpty();
+        assertThat(actual.get()).isEqualTo(expected);
+    }
+
+    @Test
+    @DisplayName("should return empty Optional when no user matches the ID")
+    void shouldReturnEmpty_whenUserDoesNotExist() {
+        // given
+        UUID invalidId = UUID.fromString("b120a6bb-f367-4be8-acf2-d3ae65bdd4a5");
+        // when
+        Optional<User> result = underTest.findUserById(invalidId);
+        // then
+        assertThat(result).isEmpty();
+    }
+}

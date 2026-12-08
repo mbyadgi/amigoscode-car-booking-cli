@@ -24,9 +24,9 @@ import java.util.UUID;
 
 public class Main {
 
-    public static final String USERS_FILE_PATH = "src/com/mohi/resources/users.dat";
-    public static final String CARS_FILE_PATH = "src/com/mohi/resources/cars.dat";
-    public static final String CAR_BOOKINGS_FILE_PATH = "src/com/mohi/resources/carBookings.dat";
+    public static final String USERS_FILE_PATH = "users.csv";
+    public static final String CARS_FILE_PATH = "cars.csv";
+    public static final String CAR_BOOKINGS_FILE_PATH = "src/main/resources/carBookings.dat";
 
     static void main() {
         UserDao userDao = new UserFileDataAccessService(USERS_FILE_PATH);
