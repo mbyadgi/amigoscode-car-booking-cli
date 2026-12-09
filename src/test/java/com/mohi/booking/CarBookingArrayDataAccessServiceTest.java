@@ -20,7 +20,6 @@ class CarBookingArrayDataAccessServiceTest {
 
     @BeforeEach
     void setUp() {
-        CarBookingArrayDataAccessService.clearBookings();
         underTest = new CarBookingArrayDataAccessService();
     }
 

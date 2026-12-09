@@ -38,7 +38,7 @@ public final class TestDataFactory {
         return new Car(carId,
                 faker.address().stateAbbr() + faker.random().nextInt(10_000, 100_000),
                 BigDecimal.valueOf(faker.number().randomDouble(2, 50, 200)),
-                Brand.values()[faker.random().nextInt(0, 4)],
+                faker.options().nextElement(Brand.values()),
                 isElectric);
     }
 

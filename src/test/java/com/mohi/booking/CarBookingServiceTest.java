@@ -13,6 +13,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -92,11 +93,21 @@ class CarBookingServiceTest {
         // when
         CarBooking actual = underTest.bookCar(userId, carId, startDate, endDate);
         // then
+        ArgumentCaptor<CarBooking> bookingCaptor = ArgumentCaptor.forClass(CarBooking.class);
+        then(carBookingDao).should().saveCarBooking(bookingCaptor.capture());
+        CarBooking savedBooking = bookingCaptor.getValue();
+        assertThat(savedBooking).isNotNull();
+        assertThat(savedBooking.getUser()).isNotNull().isEqualTo(expected.getUser());
+        assertThat(savedBooking.getCar()).isNotNull().isEqualTo(expected.getCar());
+        assertThat(savedBooking.getStartDate()).isNotNull().isEqualTo(expected.getStartDate());
+        assertThat(savedBooking.getEndDate()).isNotNull().isEqualTo(expected.getEndDate());
+        assertThat(savedBooking.getPrice()).isNotNull().isEqualTo(expected.getPrice());
+        assertThat(savedBooking.getBookingStatus()).isNotNull().isEqualTo(BookingStatus.ACTIVE);
+        assertThat(savedBooking.getBookedAt()).isNotNull();
         assertThat(actual).isNotNull().isEqualTo(expected);
         then(userService).should().findUserById(userId);
         then(carService).should().findCarById(carId);
         then(carBookingDao).should().getCarBookings();
-        then(carBookingDao).should().saveCarBooking(any());
     }
 
     @Test

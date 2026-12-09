@@ -8,7 +8,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class CarBookingArrayDataAccessService implements CarBookingDao {
-    private static final List<CarBooking> carBookings = new ArrayList<>();
+    private final List<CarBooking> carBookings;
+
+    public CarBookingArrayDataAccessService() {
+        carBookings = new ArrayList<>();
+    }
 
     @Override
     public List<CarBooking> getCarBookings() {
@@ -32,9 +36,5 @@ public class CarBookingArrayDataAccessService implements CarBookingDao {
         if (carBooking.isEmpty()) throw new CarBookingException("No booking found for ID: " + carBookingId);
         carBooking.get().setBookingStatus(BookingStatus.CANCELLED);
         return carBooking.get();
-    }
-
-    static void clearBookings(){
-        carBookings.clear();
     }
 }

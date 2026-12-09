@@ -5,6 +5,8 @@ import com.mohi.exception.CarBookingException;
 import java.io.*;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -18,18 +20,14 @@ public class CarFileDataAccessService implements CarDao {
 
     @Override
     public List<Car> getCars() {
-        try (InputStream in = getClass().getClassLoader().getResourceAsStream(filePath)) {
-            if (in == null) {
-                throw new CarBookingException("Resource not found on classpath: " + filePath);
-            }
-
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(in, StandardCharsets.UTF_8))) {
-                return reader.lines()
-                        .filter(line -> !line.isBlank())
-                        .map(this::parseCar)
-                        .toList();
-            }
+        try (
+                InputStream in = openStream();
+                BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))
+        ) {
+            return reader.lines()
+                    .filter(line -> !line.isBlank())
+                    .map(this::parseCar)
+                    .toList();
         } catch (IOException | UncheckedIOException e) {
             throw new CarBookingException("Error while reading " + filePath + ", " + e.getMessage());
         }
@@ -38,6 +36,20 @@ public class CarFileDataAccessService implements CarDao {
     @Override
     public Optional<Car> findCarById(UUID carId) {
         return getCars().stream().filter(car -> carId.equals(car.getId())).findFirst();
+    }
+
+    private InputStream openStream() throws IOException {
+        Path path = Path.of(filePath);
+        if (Files.exists(path)) {
+            return Files.newInputStream(path);
+        }
+
+        InputStream classpathStream = getClass().getClassLoader().getResourceAsStream(filePath);
+        if (classpathStream != null) {
+            return classpathStream;
+        }
+
+        throw new CarBookingException("File not found on filesystem or classpath: " + filePath);
     }
 
     private Car parseCar(String line) {
@@ -54,7 +66,7 @@ public class CarFileDataAccessService implements CarDao {
             boolean isElectric = Boolean.parseBoolean(values[4].trim());
             return new Car(carId, regNumber, rentalPricePerDay, brand, isElectric);
         } catch (IllegalArgumentException e) {
-            throw new CarBookingException("Invalid car id in line: " + line + e.getMessage());
+            throw new CarBookingException("Invalid car record: " + line + ", reason: " + e.getMessage());
         }
     }
 }
