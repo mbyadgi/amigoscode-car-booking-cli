@@ -1,4 +1,5 @@
 .idea/
 *.iml
 out/
-src/com/mohi/resources/carBookings.dat
+target/
+src/main/resources/carBookings.dat

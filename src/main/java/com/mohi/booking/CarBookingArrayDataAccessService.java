@@ -8,7 +8,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class CarBookingArrayDataAccessService implements CarBookingDao {
-    private static final List<CarBooking> carBookings = new ArrayList<>();
+    private final List<CarBooking> carBookings;
+
+    public CarBookingArrayDataAccessService() {
+        carBookings = new ArrayList<>();
+    }
 
     @Override
     public List<CarBooking> getCarBookings() {
